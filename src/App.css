@@ -1,0 +1,1190 @@
+/* Page Shell — Figma 96:53 (Save8_Checkpoint, 2599 x 1384 reference canvas) */
+.page {
+  position: relative;
+  min-block-size: 100svh;
+  min-block-size: 100dvh;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: clip;
+}
+
+/* Bottom grainy gradient — Figma 96:54 (bottom edge stays rigidly pinned to viewport bottom) */
+.footer-tide {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: 471px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer-gradient {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.footer-gradient--base {
+  transform: scaleY(1);
+  transition: transform 1s ease-in-out;
+}
+
+/* Soft, seamless horizontal sine-wave crest that rolls smoothly RTL on typing and reverses LTR on backspace */
+.footer-gradient--crest {
+  opacity: 0;
+  transform: scaleY(1);
+  transition:
+    opacity 1s ease-in-out,
+    transform 1s ease-in-out;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 471' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-20%25' width='120%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='32'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-120,310 C180,310 340,55 600,55 C860,55 1020,310 1320,310 L1320,540 L-120,540 Z' fill='%23000' filter='url(%23b)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 471' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-20%25' width='120%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='32'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-120,310 C180,310 340,55 600,55 C860,55 1020,310 1320,310 L1320,540 L-120,540 Z' fill='%23000' filter='url(%23b)'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 100vw 100%;
+  mask-size: 100vw 100%;
+  -webkit-mask-position: var(--wave-x, 0vw) 0;
+  mask-position: var(--wave-x, 0vw) 0;
+}
+
+.footer-tide--active .footer-gradient--base {
+  transform: scaleY(0.84);
+}
+
+.footer-tide--active .footer-gradient--crest {
+  opacity: 1;
+  transform: scaleY(1.32);
+}
+
+/* NavBar — Figma 96:55 (full width, 76px tall, padding 27px 60px 12px) */
+.site-header {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 27px 60px 12px;
+  z-index: 2;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  inline-size: 104px;
+  min-block-size: 38px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 2rem; /* 32px */
+  font-weight: 800;
+  line-height: 1.2; /* 38.4px */
+  color: var(--color-brand);
+  white-space: nowrap;
+}
+
+.brand-mark {
+  inline-size: 20px;
+  block-size: 31px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+/* Sign up button — Figma 96:62 (151 x 44, 1px solid #0e0f0c, text #1f1f1f) */
+.btn-signup {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 151px;
+  min-block-size: 44px;
+  padding: 12px 40px;
+  border: 0;
+  border-radius: 188px;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-signup::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--color-text-ink);
+  pointer-events: none;
+}
+
+/* Login button — Figma 96:64 (134 x 44, 2px gradient inside stroke, inset highlight) */
+.btn-login {
+  --btn-ring: linear-gradient(
+    342.68deg,
+    #b15107 41.79%,
+    #f59348 91.04%
+  );
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 134px;
+  min-block-size: 44px;
+  padding: 10px 40px 12px;
+  border: 0;
+  border-radius: 188px;
+  background: var(--color-brand-fill);
+  box-shadow: inset 2px 4px 4px 0 var(--color-brand-highlight);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em; /* 0.4px at 20px */
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--btn-ring);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.btn-login-text {
+  display: block;
+}
+
+.btn-signup:focus-visible,
+.btn-login:focus-visible,
+.search-camera-btn:focus-visible,
+.search-mic-btn:focus-visible,
+.search-send-btn:focus-visible {
+  outline: 2px solid #b15107;
+  outline-offset: 2px;
+}
+
+/* HeroSection — Figma 96:67 (sits 205px below NavBar at reference 1384px height) */
+.hero-stage {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(40px, 8vh, 140px) clamp(80px, 18vh, 260px);
+}
+
+/* At the 1384px+ reference frame height, pin exact y = 281px spacing */
+@media (min-height: 1200px) {
+  .hero-stage {
+    justify-content: flex-start;
+    padding-block: 205px 0;
+  }
+}
+
+/* Hero Row — Figma 96:68 (max-width 1800px, gap 120px, padding 0 60px) */
+.hero-row {
+  inline-size: min(100%, 1800px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 120px;
+  padding-inline: 60px;
+}
+
+/* Left Column — Figma 96:69 (flex 1, gap 120px) */
+.hero-left {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 120px;
+}
+
+.hero-top {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 42px;
+}
+
+.hero-copy {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Heading — Figma 96:72 (Manrope SemiBold 52px / 62.4px, black-to-gray gradient text) */
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3.25rem; /* 52px */
+  font-weight: 600;
+  line-height: 1.2; /* 62.4px */
+  background: linear-gradient(
+    90deg,
+    #000000 0%,
+    #808080 50.207%,
+    #808080 99.937%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtitle — Figma 96:73 (Manrope Medium 20px / 1.4, #525252) */
+.hero-subtitle {
+  margin: 0;
+  inline-size: 100%;
+  font-family: var(--font-display);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 500;
+  line-height: 1.4; /* 28px */
+  color: var(--color-text-body);
+}
+
+/* Prompt & Suggestions Block — Figma 96:74 (padding-right: 32px) */
+.hero-prompt-block {
+  inline-size: 100%;
+  padding-inline-end: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* ChatComposer — Figma 96:75 (64px tall, white pill, no shadow) */
+.search-pill {
+  inline-size: 100%;
+  min-block-size: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10000px;
+  background: #ffffff;
+}
+
+.search-camera-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.search-camera-img {
+  inline-size: 48px;
+  block-size: 48px;
+  max-width: none;
+  object-fit: cover;
+}
+
+.search-input {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: 28px;
+  padding: 0 0 0 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.search-input::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+.search-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.search-mic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 12px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--color-surface-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.search-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 12px;
+  border: 0;
+  border-radius: 188px;
+  background: var(--color-brand-fill);
+  box-shadow:
+    0 0 0 2px var(--color-brand-ring-solid),
+    inset 2px 4px 4px 0 var(--color-brand-highlight);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.icon-frame {
+  position: relative;
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  flex-shrink: 0;
+}
+
+.icon-mic-inner {
+  position: absolute;
+  inset: 8.33% 20.83%;
+}
+
+.icon-mic-bleed {
+  position: absolute;
+  inset: -3.96% -5.65%;
+}
+
+.icon-arrow-inner {
+  position: absolute;
+  inset: 25.02% 16.67% 21.65% 16.67%;
+}
+
+.icon-arrow-bleed {
+  position: absolute;
+  inset: -7.3% -5.84%;
+}
+
+.asset-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  max-width: none;
+}
+
+/* Suggestions — Figma 96:91 / 96:92 (pl 20px, gap 12px) */
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-inline-start: 20px;
+}
+
+.suggestions-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.suggestions-item {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 400;
+  line-height: 19.2px;
+  color: var(--color-text-body);
+}
+
+/* Platform Strip — Figma 96:99 */
+.platforms-section {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+}
+
+.platforms-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.platforms-viewport {
+  position: relative;
+  inline-size: 100%;
+  block-size: 44px;
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 28px,
+    #000 56px,
+    #000 calc(100% - 56px),
+    rgba(0, 0, 0, 0.4) calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 28px,
+    #000 56px,
+    #000 calc(100% - 56px),
+    rgba(0, 0, 0, 0.4) calc(100% - 28px),
+    transparent 100%
+  );
+}
+
+.platforms-track {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -17.8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  block-size: 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 44px;
+  padding-inline: 15px;
+  border-radius: 188px;
+  flex-shrink: 0;
+}
+
+.platform-item--pepperfry,
+.platform-item--amazon {
+  inline-size: 89px;
+}
+
+.platform-item--pharmeasy {
+  inline-size: 136px;
+}
+
+.platform-item--flipkart {
+  inline-size: 113px;
+}
+
+.platform-item--myntra {
+  inline-size: 80px;
+}
+
+.platform-item--blinkit {
+  inline-size: 97px;
+  gap: 7px;
+}
+
+.platform-item--zepto,
+.platform-item--six {
+  inline-size: 96px;
+}
+
+.platform-item--jiomart {
+  inline-size: 106px;
+  gap: 7px;
+}
+
+.platform-item--eight {
+  inline-size: 100px;
+}
+
+.platform-item--nine {
+  inline-size: 91px;
+}
+
+.platform-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.platform-img-pharmeasy {
+  inline-size: 83.931px;
+  block-size: 22.746px;
+  max-width: none;
+}
+
+.platform-img-59 {
+  inline-size: 59px;
+  block-size: 22px;
+  max-width: none;
+}
+
+.platform-img-50 {
+  inline-size: 50px;
+  block-size: 22px;
+  max-width: none;
+}
+
+.platform-img-66 {
+  inline-size: 66px;
+  block-size: 22px;
+  max-width: none;
+}
+
+.platform-img-61 {
+  inline-size: 61px;
+  block-size: 22px;
+  max-width: none;
+}
+
+.platform-img-24 {
+  inline-size: 24px;
+  block-size: 24px;
+  max-width: none;
+}
+
+.platform-icon-box {
+  position: relative;
+  flex-shrink: 0;
+  overflow: clip;
+}
+
+.platform-icon-flipkart {
+  inline-size: 83px;
+  block-size: 22px;
+}
+
+.platform-icon-zepto {
+  inline-size: 66px;
+  block-size: 22px;
+}
+
+.zepto-masked {
+  position: absolute;
+  inset: 0 0 2.26% 0;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 66px 22px;
+  mask-repeat: no-repeat;
+  mask-size: 66px 22px;
+  mask-mode: alpha;
+}
+
+.platform-icon-jiomart {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.jiomart-masked {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 24px 24px;
+  mask-repeat: no-repeat;
+  mask-size: 24px 24px;
+  mask-mode: alpha;
+}
+
+.platform-icon-eight {
+  inline-size: 70px;
+  block-size: 22px;
+}
+
+.eight-mark {
+  position: absolute;
+  inset: 0 0.01% 7.57% 0.01%;
+}
+
+/* Flipkart layered SVG geometry — exact Figma coordinates */
+.fk-root {
+  position: absolute;
+  inset: 0 -0.01% -0.06% 0;
+  overflow: clip;
+}
+
+.fk-layer {
+  position: absolute;
+}
+
+.fk-v0 {
+  inset: 16.91% 0.01% 0.01% 73.42%;
+}
+
+.fk-v1 {
+  inset: 0.01% 0 83.08% 73.42%;
+}
+
+.fk-bleed-v1 {
+  position: absolute;
+  inset: 0 0 -0.28% 0;
+}
+
+.fk-v2 {
+  inset: 3.38% 1.95% 90.3% 75.36%;
+}
+
+.fk-v3 {
+  inset: 5.22% 7.09% 89.48% 80.5%;
+}
+
+.fk-bleed-v3 {
+  position: absolute;
+  inset: -0.13% 0;
+}
+
+.fk-v4 {
+  inset: 6.29% 0.06% 84.75% 73.45%;
+}
+
+.fk-bleed-v4 {
+  position: absolute;
+  inset: 0 0 -1.66% 0;
+}
+
+.fk-v5 {
+  inset: 0.22% 0.05% 84.34% 73.45%;
+}
+
+.fk-v6 {
+  inset: 19.9% 6.81% 76.08% 92.41%;
+}
+
+.fk-bleed-v6 {
+  position: absolute;
+  inset: -0.17% -0.23% -0.24% -0.23%;
+}
+
+.fk-v7 {
+  inset: 19.72% 19.02% 76.27% 80.21%;
+}
+
+.fk-bleed-v7 {
+  position: absolute;
+  inset: -0.17% -0.23%;
+}
+
+.fk-v8 {
+  inset: 30.32% 7.69% 53.84% 81.58%;
+}
+
+.fk-v9 {
+  inset: 39.12% 2.8% 27.85% 79.92%;
+}
+
+.fk-v10 {
+  inset: 40.13% 2.09% 0.11% 75.53%;
+}
+
+.fk-v11 {
+  inset: 70.58% 4.7% 0.14% 86.22%;
+}
+
+.fk-v12 {
+  inset: 19.89% 7.2% 58.46% 80.61%;
+}
+
+.fk-masked-group {
+  position: absolute;
+  inset: 19.77% 6.82% 56.58% 80.34%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: 0.225px 0.028px;
+  -webkit-mask-size: 10.125px 4.766px;
+  mask-repeat: no-repeat;
+  mask-position: 0.225px 0.028px;
+  mask-size: 10.125px 4.766px;
+  mask-mode: alpha;
+}
+
+.fk-bleed-mg {
+  position: absolute;
+  inset: -0.56% 0 0 0;
+}
+
+.fk-wordmark {
+  inset: 27.65% 35.19% 6.5% 0;
+}
+
+/* Edge fades are applied via mask-image on .platforms-viewport so they blend cleanly over any background */
+
+/* Right Preview Column — Figma 96:467 (gap 32px) */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-shrink: 0;
+}
+
+/* Preview Card — Figma 96:468 (676 x 676, #ffffff, 1px #d1d1d1, 8px #ebebeb outer ring, ambient shadow) */
+.preview-card {
+  position: relative;
+  inline-size: 676px;
+  block-size: 676px;
+  border-radius: 22px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-surface-card-border);
+  box-shadow:
+    0 0 0 8px var(--color-surface-card-ring),
+    0 12px 24px 12px var(--color-shadow-ambient);
+  overflow: clip;
+}
+
+.preview-phone-img {
+  position: absolute;
+  inset-inline-start: 17.5px;
+  inset-block-start: 242px;
+  inline-size: 631px;
+  block-size: 631px;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.preview-title {
+  position: absolute;
+  inset-inline-start: 41.5px;
+  inset-block-start: 71px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 2rem; /* 32px */
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.255px;
+  background: linear-gradient(
+    90deg,
+    #000000 0%,
+    #808080 50.207%,
+    #808080 99.937%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.preview-quote {
+  position: absolute;
+  inset-inline-start: 42.5px;
+  inset-block-start: 112px;
+  inline-size: 572px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text-body);
+}
+
+.preview-sources {
+  position: absolute;
+  inset-inline-start: 40.5px;
+  inset-block-start: 170px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.source-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.source-avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #f3f1ec;
+  overflow: clip;
+  flex-shrink: 0;
+}
+
+.source-avatar + .source-avatar {
+  margin-inline-start: -4px;
+}
+
+.source-avatar img {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.source-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.preview-product-name {
+  position: absolute;
+  inset-inline-start: 277.5px;
+  inset-block-start: 280px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--color-text-ink);
+  white-space: nowrap;
+}
+
+/* Floating Rating Card — Figma 96:472 (260px wide, 16px radius) */
+.rating-card {
+  position: absolute;
+  inset-inline-start: 357.5px;
+  inset-block-start: 448px;
+  inline-size: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 1px 1px rgba(14, 15, 12, 0.05),
+    0 4px 7px rgba(14, 15, 12, 0.07);
+}
+
+.rating-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  min-block-size: 16px;
+}
+
+.rating-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--color-text-ink);
+  white-space: nowrap;
+}
+
+.rating-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.rating-bar {
+  flex: 1 1 0;
+  block-size: 6px;
+  border-radius: 9999px;
+}
+
+.rating-bar--good {
+  background: var(--color-rating-good);
+}
+
+.rating-bar--warn {
+  background: var(--color-rating-warn);
+}
+
+.rating-bar--empty {
+  background: var(--color-rating-empty);
+}
+
+.rating-summary {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--color-text-muted);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.preview-dots {
+  inline-size: 72px;
+  block-size: 12px;
+  flex-shrink: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Graceful scaling below the 1800px content width */
+@media (max-width: 1799px) {
+  .hero-row {
+    gap: clamp(32px, 5vw, 120px);
+    padding-inline: clamp(20px, 4vw, 60px);
+  }
+
+  .hero-title {
+    font-size: clamp(2.125rem, 1rem + 2.25vw, 3.25rem);
+  }
+
+  .hero-prompt-block {
+    padding-inline-end: 0;
+  }
+
+  .preview-card {
+    --card-scale: min(1, calc(44vw / 676px));
+    inline-size: min(676px, 44vw);
+    block-size: auto;
+    aspect-ratio: 1;
+    container-type: inline-size;
+  }
+
+  .preview-phone-img {
+    inset-inline-start: 2.59%;
+    inset-block-start: 35.8%;
+    inline-size: 93.34%;
+    block-size: 93.34%;
+  }
+
+  .preview-title {
+    inset-inline-start: 6.14%;
+    inset-block-start: 10.5%;
+    font-size: clamp(1.25rem, 4.73cqi, 2rem);
+    line-height: 1;
+  }
+
+  .preview-quote {
+    inset-inline-start: 6.29%;
+    inset-block-start: 16.57%;
+    inline-size: 84.62%;
+    font-size: clamp(0.6875rem, 2.37cqi, 1rem);
+  }
+
+  .preview-sources {
+    inset-inline-start: 5.99%;
+    inset-block-start: 25.15%;
+  }
+
+  .preview-product-name {
+    inset-inline-start: 41.05%;
+    inset-block-start: 41.42%;
+    font-size: clamp(0.875rem, 2.96cqi, 1.25rem);
+  }
+
+  .rating-card {
+    inset-inline-start: auto;
+    inset-inline-end: 8.65%;
+    inset-block-start: 66.27%;
+    inline-size: min(260px, 44%);
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero-stage {
+    padding-block: 36px 96px;
+  }
+
+  .hero-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-left {
+    flex: none;
+    inline-size: 100%;
+    gap: 48px;
+  }
+
+  .hero-right {
+    inline-size: 100%;
+  }
+
+  .preview-card {
+    inline-size: min(676px, 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 16px 20px;
+    gap: 12px;
+    min-block-size: 68px;
+  }
+
+  .brand {
+    inline-size: auto;
+    gap: 6px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.625rem;
+  }
+
+  .brand-mark {
+    inline-size: 16px;
+    block-size: 25px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .btn-signup,
+  .btn-login {
+    min-inline-size: 0;
+    min-block-size: 38px;
+    padding: 10px 18px;
+    font-size: 0.9375rem;
+  }
+
+  .hero-stage {
+    padding-block: 24px 80px;
+  }
+
+  .hero-row {
+    padding-inline: 20px;
+    gap: 32px;
+  }
+
+  .hero-left {
+    gap: 40px;
+  }
+
+  .hero-top {
+    gap: 28px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.875rem, 1.2rem + 3vw, 2.25rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .search-pill {
+    min-block-size: 56px;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .search-camera-btn,
+  .search-camera-img,
+  .search-mic-btn,
+  .search-send-btn {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .search-mic-btn,
+  .search-send-btn {
+    padding: 10px;
+  }
+
+  .search-actions {
+    gap: 8px;
+  }
+
+  .search-input {
+    font-size: 1rem;
+  }
+
+  .suggestions {
+    padding-inline-start: 12px;
+  }
+
+  .suggestions-item {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .rating-card {
+    inline-size: 62%;
+    inset-inline-end: 4%;
+    padding: 6px 8px;
+  }
+
+  .rating-label {
+    font-size: 0.625rem;
+  }
+
+  .rating-summary {
+    font-size: 0.5625rem;
+  }
+
+  .footer-tide {
+    block-size: 280px;
+  }
+}

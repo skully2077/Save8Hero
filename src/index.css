@@ -1,0 +1,55 @@
+:root {
+  --font-display: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --color-bg: #fafafa;
+  --color-surface-card: #ffffff;
+  --color-surface-card-ring: #ebebeb;
+  --color-surface-card-border: #d1d1d1;
+  --color-surface-muted: #ebebeb;
+
+  --color-text-primary: #1f1f1f;
+  --color-text-ink: #0e0f0c;
+  --color-text-body: #525252;
+  --color-text-secondary: #5c5c5c;
+  --color-text-placeholder: #6f6f6f;
+  --color-text-muted: #868685;
+
+  --color-brand: #e76a08;
+  --color-brand-fill: #e76a09;
+  --color-brand-ring-solid: #eb6600;
+  --color-brand-highlight: #fac8a0;
+  --color-rating-good: #037845;
+  --color-rating-warn: #e6651a;
+  --color-rating-empty: rgba(0, 0, 0, 0.07);
+  --color-shadow-ambient: #f0f0f0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size-adjust: from-font;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+}
