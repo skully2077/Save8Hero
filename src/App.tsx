@@ -19,7 +19,7 @@ const RATING_ROWS = [
   { label: 'Value', filled: 2, tone: 'warn', summary: 'Pricey' },
 ] as const
 
-const WAVE_SPEED_VW_PER_SEC = 100 / 10 // 10s full cycle
+const WAVE_SPEED_VW_PER_SEC = 100 / 8 // 10s full cycle
 const IDLE_TIMEOUT_MS = 2500
 
 function App() {
